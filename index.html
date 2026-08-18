@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>单页信息密度 · 各环节鼓励</title>
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #fff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --faint: #78716c;
+      --line: #e7e5e4;
+      --fill: #f5f5f4;
+      --fill-hot: #fef3c7;
+      --fill-sel: #1c1917;
+      --text-sel: #fafaf9;
+      --accent: #b45309;
+      --danger: #9f1239;
+      --danger-bg: #fff1f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
+      --ok: #047857;
+      --ok-bg: #ecfdf5;
+      --bar: #d97706;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1917;
+        --surface: #292524;
+        --text: #fafaf9;
+        --muted: #d6d3d1;
+        --faint: #a8a29e;
+        --line: #44403c;
+        --fill: #1c1917;
+        --fill-hot: #44403c;
+        --fill-sel: #fafaf9;
+        --text-sel: #1c1917;
+        --accent: #fbbf24;
+        --danger: #fda4af;
+        --danger-bg: #4c0519;
+        --warn: #fbbf24;
+        --warn-bg: #451a03;
+        --info: #93c5fd;
+        --info-bg: #1e3a5f;
+        --ok: #6ee7b7;
+        --ok-bg: #064e3b;
+        --bar: #fbbf24;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    h1 { font-size: 28px; font-weight: 650; letter-spacing: -0.03em; margin: 0 0 8px; }
+    h2 { font-size: 18px; font-weight: 650; margin: 28px 0 8px; }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .faint { color: var(--faint); font-size: 13px; }
+    .callout {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+    .callout.info { border-color: var(--info); background: var(--info-bg); }
+    .callout.danger { border-color: var(--danger); background: var(--danger-bg); }
+    .callout.warning { border-color: var(--warn); background: var(--warn-bg); }
+    .callout.success { border-color: var(--ok); background: var(--ok-bg); }
+    .callout b { display: block; margin-bottom: 6px; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--fill-sel); color: var(--text-sel); border-color: var(--fill-sel); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .v { font-size: 28px; font-weight: 650; letter-spacing: -0.03em; }
+    .stat .l { font-size: 12px; color: var(--faint); margin-top: 4px; }
+    .stat.danger .v { color: var(--danger); }
+    .stat.warning .v { color: var(--warn); }
+    .stat.success .v { color: var(--ok); }
+    svg { max-width: 720px; width: 100%; display: block; }
+    .chart { display: grid; gap: 8px; margin: 12px 0 8px; }
+    .bar-row { display: grid; grid-template-columns: 140px 1fr 36px; gap: 10px; align-items: center; }
+    .bar-name { font-size: 13px; }
+    .bar-track { height: 10px; background: var(--fill); border-radius: 99px; position: relative; overflow: hidden; }
+    .bar-track::before {
+      content: "";
+      position: absolute;
+      left: 60%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--line);
+    }
+    .bar-fill { height: 100%; width: 0; background: var(--bar); border-radius: 99px; }
+    .bar-fill.hot { background: var(--danger); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 12px; color: var(--faint); font-weight: 600; }
+    tr.danger td:first-child { box-shadow: inset 3px 0 0 var(--danger); }
+    tr.warning td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
+    tr.success td:first-child { box-shadow: inset 3px 0 0 var(--ok); }
+    tr.info td:first-child { box-shadow: inset 3px 0 0 var(--info); }
+    tr:nth-child(even) td { background: color-mix(in srgb, var(--fill) 70%, transparent); }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    @media (max-width: 700px) {
+      .stats { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>单页信息密度 · 各环节鼓励</h1>
+    <p class="muted">只问：生成出来的「这一页」会有多挤。页数多少、要不要登录闭环、产品功能全不全，都不计分。</p>
+
+    <div class="callout info">
+      <b>计量单位 = 一张路由页</b>
+      三种把一页挤满的杠杆：结构压缩（本该多页的东西进这一页）、板块（content 列出更多区块）、区内（每个区块里更多字段 / Tag / KPI）。Layout 只做壳，几乎不影响页内密度。
+    </div>
+
+    <div class="pills">
+      <button class="pill active" id="btn-light" type="button">轻线 · 每端一页</button>
+      <button class="pill" id="btn-heavy" type="button">重线 · 多页产品</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <h2 id="flow-title"></h2>
+    <p class="faint">节点第二行是杠杆类型。点选看该环节如何改变「这一页」而不是整站功能数。</p>
+    <div id="chart"></div>
+    <div id="detail"></div>
+
+    <h2>对「这一页」的鼓励得分</h2>
+    <div class="chart" id="bars"></div>
+    <p class="faint">横轴 1–5：该环节提示词让单张页面更满的程度。不计多页、闭环、Prisma。来源：轻线 Lead/Requirement/Design/Layout，重线 Lead/Flow/Pages/Style，以及 page_generation + frontend-ui / backend-ui / app-content。2026-08-18。</p>
+
+    <h2>环节对照</h2>
+    <table id="stage-table"></table>
+
+    <h2>按页类看，谁最满</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>页类</th>
+          <th>轻线（这一页就是整端）</th>
+          <th>重线（同类页之一）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="danger">
+          <td>营销首页</td>
+          <td>5 · 说服路径整条写进唯一路由，多 section 长滚</td>
+          <td>4 · 仍是多板块首页，但内页可分担列表/详情</td>
+        </tr>
+        <tr class="danger">
+          <td>后台总览</td>
+          <td>5 · 指标 + 每域摘要强制同居一页</td>
+          <td>4 · 仍常做 KPI 墙；域工作台可拆走，Flow 也可能再合并回来</td>
+        </tr>
+        <tr class="warning">
+          <td>列表 / 表</td>
+          <td>4 · 没有详情页，字段容易摊在卡/行上</td>
+          <td>4 · 表不砍列；筛选+列表+摘要可并页</td>
+        </tr>
+        <tr class="warning">
+          <td>详情</td>
+          <td>— · 通常不独立成页，明细挤进首页或假跳转</td>
+          <td>5 · 合同要求明显比列表丰富、企业级</td>
+        </tr>
+        <tr class="success">
+          <td>App 主屏</td>
+          <td>3 · 单页，但已有首屏主焦点和卡面预算</td>
+          <td>3 · 同样有内容预算；次要进 Sheet</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr />
+    <h2>和上一版评分差在哪</h2>
+    <p>轻线 Lead 从 3 提到 4：每端一页是结构压缩，本身就会把密度打到这一页上，即使它口头要做预告片。重线 Lead 从 4 降到 2：补登录、凑 8–12 页是加页，会把能力摊走，并不直接加厚某一页。</p>
+    <p>页面生成从 4 提到 5：以页为单元时，它就是区内填满层——content 有几条，它就画几块，并且每块配齐字段。Layout 降到 1：壳层不进入页内信息账。</p>
+    <p>一页要变疏，要同时改两道闸：板块闸（轻线 Requirement / 重线 Pages 少写该页 content）和区内闸（页面生成不要把每条都画满、主视图 3–4 字段）。只改其中一道，另一道仍会把这一页填满。</p>
+  </main>
+
+  <script>
+    const LIGHT = [
+      { id: "lead", name: "Lead 选题", score: 4, lever: "结构压缩",
+        push: "这一页要扛整端：门面 + 动线预告 + 入口示意；后台把各域摘要叠进同一张总览",
+        restrain: "工具型只选心脏页，不把用户已拆的别页内容组迁进来；不发明新功能" },
+      { id: "req", name: "Requirement", score: 5, lever: "板块",
+        push: "单路由 ≠ 单屏：多内容组分别展开；展示型不砍；官网写完说服路径；后台每域一块摘要",
+        restrain: "操作域 ≥3 才收敛；App 只写主场景，并列功能最多一条入口" },
+      { id: "skill", name: "Design Skill", score: 2, lever: "弱",
+        push: "签名微元素可能变成页内小挂件",
+        restrain: "不规定这一页有几块、每块几个字段；正在撤段头标签" },
+      { id: "design", name: "Design Planner", score: 2, lever: "弱",
+        push: "页面级签名装置下游可能做成多一块视觉件",
+        restrain: "明确不为任何一页预写 section / 内容处方" },
+      { id: "layout", name: "Layout Writer", score: 1, lever: "弱",
+        push: "导航占位入口会出现在壳层",
+        restrain: "正文模块不归它；不增加这一页 content" },
+      { id: "page", name: "页面生成", score: 5, lever: "区内",
+        push: "每条 content 做成信息层级 ≥3 的区块；mock 配齐字段；空了补；胶囊打满 2；KPI 可到 6；表不砍列",
+        restrain: "前台单卡胶囊 ≤2；App 卡面有字段预算；一屏装不下可短滚，但仍在本页" },
+    ];
+    const HEAVY = [
+      { id: "rlead", name: "Requirements Lead", score: 2, lever: "弱",
+        push: "「可同页完成的相邻能力要合并」——会把活甩给后面的单页",
+        restrain: "8–12 页把能力摊走；补登录/闭环是加页，不是把字段堆进首页" },
+      { id: "flow", name: "Flow 骨架", score: 4, lever: "结构压缩",
+        push: "相邻筛选 + 列表 + 详情摘要 + CRUD 可并进同一工作台页；页预算紧时更倾向合并",
+        restrain: "关键交易步骤不能合成大杂烩；暂缓能力不进本轮节点" },
+      { id: "pages", name: "Pages 明细", score: 5, lever: "板块",
+        push: "content 列出的每块都会出现在这一页；详情必须明显比列表厚、企业级；本页交互要承接全部落点",
+        restrain: "App 首屏一个主焦点；列表卡默认短字段；壳层区块禁止写入 content" },
+      { id: "style", name: "Style", score: 3, lever: "区内",
+        push: "后台合同写「信息密度高」：表格/筛选/KPI 按密排理解",
+        restrain: "不增删该页字段；App 禁止靠缩小字号换密度" },
+      { id: "layout", name: "Layout", score: 1, lever: "弱",
+        push: "侧栏项增加可达，不增加本页正文",
+        restrain: "不得把 Header/Sidebar/Footer 写进页面 content" },
+      { id: "page", name: "页面生成", score: 5, lever: "区内",
+        push: "与轻线同一填满纪律；详情页按「更丰富」继续加区块；表格保列；Dashboard KPI 开列",
+        restrain: "App 长描述进 Sheet；前台胶囊 ≤2；布局不够先降栏不先删业务块" },
+    ];
+    const LIGHT_EDGES = [
+      ["lead", "req"], ["lead", "skill"], ["req", "design"],
+      ["skill", "design"], ["design", "layout"], ["layout", "page"],
+    ];
+    const HEAVY_EDGES = [
+      ["rlead", "flow"], ["flow", "pages"], ["flow", "style"],
+      ["pages", "layout"], ["pages", "page"], ["style", "page"], ["layout", "page"],
+    ];
+
+    function scoreTone(score) {
+      if (score >= 5) return "danger";
+      if (score >= 4) return "warning";
+      if (score <= 2) return "success";
+      return "info";
+    }
+    function scoreLabel(score) {
+      if (score >= 5) return "这一页会很满";
+      if (score >= 4) return "往单页堆";
+      if (score <= 2) return "几乎不堆页";
+      return "中性";
+    }
+    function layoutDAG(ids, edges) {
+      const indeg = Object.fromEntries(ids.map((id) => [id, 0]));
+      const outs = Object.fromEntries(ids.map((id) => [id, []]));
+      edges.forEach(([a, b]) => { indeg[b] += 1; outs[a].push(b); });
+      const rank = Object.fromEntries(ids.map((id) => [id, 0]));
+      const q = ids.filter((id) => indeg[id] === 0);
+      const seen = [...q];
+      while (q.length) {
+        const u = q.shift();
+        outs[u].forEach((v) => {
+          rank[v] = Math.max(rank[v], rank[u] + 1);
+          indeg[v] -= 1;
+          if (indeg[v] === 0) { q.push(v); seen.push(v); }
+        });
+      }
+      const ranks = [];
+      ids.forEach((id) => {
+        const r = rank[id];
+        (ranks[r] ||= []).push(id);
+      });
+      const nodeW = 188, nodeH = 72, rankGap = 56, nodeGap = 28, pad = 12;
+      const pos = {};
+      let width = 0, height = pad;
+      ranks.forEach((row) => {
+        const rowW = row.length * nodeW + (row.length - 1) * nodeGap;
+        width = Math.max(width, rowW + pad * 2);
+        height += nodeH + rankGap;
+      });
+      height = height - rankGap + pad;
+      width = Math.max(width, 420);
+      let y = pad;
+      const rankRects = ranks.map((row) => {
+        const rowW = row.length * nodeW + (row.length - 1) * nodeGap;
+        const x0 = (width - rowW) / 2;
+        row.forEach((id, i) => {
+          pos[id] = { x: x0 + i * (nodeW + nodeGap), y, w: nodeW, h: nodeH };
+        });
+        const rect = { x: pad, y: y - 8, w: width - pad * 2, h: nodeH + 16 };
+        y += nodeH + rankGap;
+        return rect;
+      });
+      const lines = edges.map(([a, b]) => {
+        const s = pos[a], t = pos[b];
+        return { x1: s.x + s.w / 2, y1: s.y + s.h, x2: t.x + t.w / 2, y2: t.y };
+      });
+      return { pos, width, height, rankRects, lines, nodeW, nodeH };
+    }
+
+    let pipeline = "light";
+    let selectedId = "req";
+
+    function stages() { return pipeline === "light" ? LIGHT : HEAVY; }
+    function edges() { return pipeline === "light" ? LIGHT_EDGES : HEAVY_EDGES; }
+
+    function render() {
+      const list = stages();
+      const selected = list.find((s) => s.id === selectedId) || list[0];
+      selectedId = selected.id;
+      const peak = list.reduce((a, b) => (a.score >= b.score ? a : b));
+      const calm = list.reduce((a, b) => (a.score <= b.score ? a : b));
+      const packed = list.filter((s) => s.score >= 4).length;
+
+      document.getElementById("btn-light").classList.toggle("active", pipeline === "light");
+      document.getElementById("btn-heavy").classList.toggle("active", pipeline === "heavy");
+      document.getElementById("flow-title").textContent =
+        pipeline === "light" ? "轻线：挤在唯一那一页上" : "重线：挤在被选中的那一页上";
+
+      document.getElementById("stats").innerHTML = `
+        <div class="stat danger"><div class="v">${peak.score}/5</div><div class="l">峰值 · ${peak.name}</div></div>
+        <div class="stat warning"><div class="v">${packed}</div><div class="l">≥4 分、会堆这一页的环节</div></div>
+        <div class="stat success"><div class="v">${calm.score}/5</div><div class="l">最不堆页 · ${calm.name}</div></div>
+      `;
+
+      const L = layoutDAG(list.map((s) => s.id), edges());
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", `0 0 ${L.width} ${L.height}`);
+      svg.setAttribute("role", "img");
+      const css = getComputedStyle(document.documentElement);
+      const stroke = css.getPropertyValue("--line").trim();
+      const text = css.getPropertyValue("--text").trim();
+      const muted = css.getPropertyValue("--muted").trim();
+      const faint = css.getPropertyValue("--faint").trim();
+      const fill = css.getPropertyValue("--fill").trim();
+      const fillHot = css.getPropertyValue("--fill-hot").trim();
+      const fillSel = css.getPropertyValue("--fill-sel").trim();
+      const textSel = css.getPropertyValue("--text-sel").trim();
+      const accent = css.getPropertyValue("--accent").trim();
+      const surface = css.getPropertyValue("--surface").trim();
+      const warn = css.getPropertyValue("--warn").trim();
+      const danger = css.getPropertyValue("--danger").trim();
+
+      L.rankRects.forEach((r) => {
+        const rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("x", r.x); rect.setAttribute("y", r.y);
+        rect.setAttribute("width", r.w); rect.setAttribute("height", r.h);
+        rect.setAttribute("rx", 8); rect.setAttribute("fill", fill);
+        svg.appendChild(rect);
+      });
+      L.lines.forEach((e) => {
+        const line = document.createElementNS(ns, "line");
+        line.setAttribute("x1", e.x1); line.setAttribute("y1", e.y1);
+        line.setAttribute("x2", e.x2); line.setAttribute("y2", e.y2);
+        line.setAttribute("stroke", stroke); line.setAttribute("stroke-width", 1.5);
+        svg.appendChild(line);
+      });
+      list.forEach((stage) => {
+        const p = L.pos[stage.id];
+        const g = document.createElementNS(ns, "g");
+        g.style.cursor = "pointer";
+        g.addEventListener("click", () => { selectedId = stage.id; render(); });
+        const hot = stage.score >= 4;
+        const sel = stage.id === selectedId;
+        const box = document.createElementNS(ns, "rect");
+        box.setAttribute("x", p.x); box.setAttribute("y", p.y);
+        box.setAttribute("width", L.nodeW); box.setAttribute("height", L.nodeH);
+        box.setAttribute("rx", 8);
+        box.setAttribute("fill", sel ? fillSel : hot ? fillHot : surface);
+        box.setAttribute("stroke", sel || stage.score >= 5 ? accent : stroke);
+        box.setAttribute("stroke-width", sel || stage.score >= 5 ? 2 : 1);
+        g.appendChild(box);
+        const bar = document.createElementNS(ns, "rect");
+        bar.setAttribute("x", p.x); bar.setAttribute("y", p.y);
+        bar.setAttribute("width", 4); bar.setAttribute("height", L.nodeH);
+        bar.setAttribute("rx", 2);
+        bar.setAttribute("fill", stage.score >= 5 ? danger : stage.score >= 4 ? warn : faint);
+        g.appendChild(bar);
+        const t1 = document.createElementNS(ns, "text");
+        t1.setAttribute("x", p.x + 14); t1.setAttribute("y", p.y + 22);
+        t1.setAttribute("fill", sel ? textSel : text);
+        t1.setAttribute("font-size", 12); t1.setAttribute("font-weight", 600);
+        t1.textContent = stage.name;
+        g.appendChild(t1);
+        const t2 = document.createElementNS(ns, "text");
+        t2.setAttribute("x", p.x + 14); t2.setAttribute("y", p.y + 40);
+        t2.setAttribute("fill", sel ? textSel : muted);
+        t2.setAttribute("font-size", 11);
+        t2.textContent = stage.lever;
+        g.appendChild(t2);
+        const t3 = document.createElementNS(ns, "text");
+        t3.setAttribute("x", p.x + 14); t3.setAttribute("y", p.y + 58);
+        t3.setAttribute("fill", sel ? textSel : hot ? accent : faint);
+        t3.setAttribute("font-size", 11); t3.setAttribute("font-weight", 600);
+        t3.textContent = `${stage.score}/5  ${scoreLabel(stage.score)}`;
+        g.appendChild(t3);
+        svg.appendChild(g);
+      });
+      const host = document.getElementById("chart");
+      host.replaceChildren(svg);
+
+      const tone = scoreTone(selected.score);
+      document.getElementById("detail").innerHTML = `
+        <div class="callout ${tone}">
+          <b>${selected.name}  ·  ${selected.score}/5 · ${selected.lever}</b>
+          <div class="faint" style="margin-bottom:6px">往这一页堆：${selected.push}</div>
+          <div class="faint">不往这一页堆：${selected.restrain}</div>
+        </div>
+      `;
+
+      document.getElementById("bars").innerHTML = list.map((s) => `
+        <div class="bar-row">
+          <div class="bar-name">${s.name}</div>
+          <div class="bar-track"><div class="bar-fill ${s.score >= 5 ? "hot" : ""}" style="width:${(s.score / 5) * 100}%"></div></div>
+          <div class="faint">${s.score}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("stage-table").innerHTML = `
+        <thead><tr><th>环节</th><th>分</th><th>杠杆</th><th>往这一页堆什么</th></tr></thead>
+        <tbody>${list.map((s) => `
+          <tr class="${scoreTone(s.score)}">
+            <td>${s.name}</td><td>${s.score}/5</td><td>${s.lever}</td><td>${s.push}</td>
+          </tr>`).join("")}</tbody>
+      `;
+    }
+
+    document.getElementById("btn-light").onclick = () => { pipeline = "light"; selectedId = "req"; render(); };
+    document.getElementById("btn-heavy").onclick = () => { pipeline = "heavy"; selectedId = "pages"; render(); };
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
